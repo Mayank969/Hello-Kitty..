@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>922e2745-4196-46fe-b1d5-e822d0ec63cf</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>Nop.Web.Custom1</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Controllers\MasterOrderController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Controllers\MasterProductController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Controllers\MasterProductReviewController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Controllers\SettingCustomController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Factories\IMasterProductModelFactory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Factories\IMasterProductReviewModelFactory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Factories\MasterProductModelFactory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Factories\MasterProductReviewModelFactory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Models\Settings\CatalogSettingsModel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Controllers\CatalogCustomController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Factories\CatalogModelFactoryCustom.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Factories\IMasterProductModelFactory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Factories\IMasterOrderModelFactory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Factories\MasterProductModelFactory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Areas\Admin\Factories\MasterOrderModelFactory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\StartupCustom.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="$(MSBuildThisFileDirectory)Areas\Admin\Models\Settings\" />
+  </ItemGroup>
+</Project>

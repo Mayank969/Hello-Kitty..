@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>2a1aef38-b589-405a-a6c8-1fabc7dcb223</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>Nop.Web.Framework.Custom1</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\CommonStartupCustom.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\Extensions\ServiceCollectionExtensionsCustom.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Infrastructure\StartupCustom.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Menu.Custom\AdminMenuCustom.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Migrations\UpgradeToParentPay\AclMigration.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Themes\AdminViewLocationExpanderCustom.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="$(MSBuildThisFileDirectory)Migrations\UpgradeToParentPay\" />
+  </ItemGroup>
+</Project>
