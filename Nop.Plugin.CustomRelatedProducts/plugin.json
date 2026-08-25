@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Misc",
+  "FriendlyName": "Related Products",
+  "SystemName": "Misc.CustomRelatedProducts",
+  "Version": "1.0",
+  "SupportedVersions": [ "4.90" ],
+  "Author": "Mayank",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.CustomRelatedProducts.dll",
+  "Description": "Related Products carousel plugin"
+}

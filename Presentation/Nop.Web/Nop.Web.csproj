@@ -64,6 +64,12 @@
     <Content Update="**\*.config;**\*.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Update="Themes\DefaultClean\Views\Topic\TopicDetails.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+
   <!-- This target execute after "Build" target.
     We use it to clean up folder with plugins from unnecessary and obsolete libraries. -->
   <Target Name="NopTarget" AfterTargets="Build">
@@ -114,4 +120,8 @@
   </PropertyGroup>
 
   <Import Project="..\..\Nop.Web.Custom1\Nop.Web.Custom1.projitems" Label="Shared" />
+
+  <ItemGroup>
+    <Content Update="F:\nopCommerce_4.90.6_Source_Test\src\Nop.Web.Custom1\Views\HomeCustom\Index.cshtml" Link="Themes\DefaultClean\Views\Home\Index.cshtml" />
+  </ItemGroup>
 </Project>

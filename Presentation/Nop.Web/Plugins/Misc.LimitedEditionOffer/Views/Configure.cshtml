@@ -1,0 +1,115 @@
+﻿@model Nop.Plugin.LimitedEditionOfferPlugin.Models.LimitedEditionOfferSettingsModel
+
+@using Nop.Services.Localization
+@inject ILocalizationService _localizationService
+
+
+@{
+    Layout = "_ConfigurePlugin";
+}
+
+<form asp-controller="LimitedEditionOfferAdmin"
+      asp-action="Configure"
+      method="post">
+
+    <section class="content">
+        <div class="container-fluid">
+
+            <div class="cards-group">
+
+                <div class="card card-default">
+
+                    <div class="card-header">
+                        Limited Edition Offer Settings
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <nop-label asp-for="NumberOfProducts" />
+                            </div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="NumberOfProducts" />
+                                <span asp-validation-for="NumberOfProducts"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <nop-label asp-for="ProductsPerView" />
+                            </div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="ProductsPerView" />
+                                <span asp-validation-for="ProductsPerView"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <nop-label asp-for="AutoSlide" />
+                            </div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="AutoSlide" />
+                                <span asp-validation-for="AutoSlide"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <nop-label asp-for="SlideInterval" />
+                            </div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="SlideInterval" />
+                                <span asp-validation-for="SlideInterval"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <nop-label asp-for="ShowStockStatus" />
+                            </div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="ShowStockStatus" />
+                                <span asp-validation-for="ShowStockStatus"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row">
+                            <div class="col-md-3">
+                                <nop-label asp-for="ShowDiscountPercentage" />
+                            </div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="ShowDiscountPercentage" />
+                                <span asp-validation-for="ShowDiscountPercentage"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group row">
+                            <div class="offset-md-3 col-md-9">
+                                <button type="submit"
+                                        name="save"
+                                        class="btn btn-primary">
+                                    <i class="far fa-floppy-disk"></i>
+                                    @* @T("Admin.Common.Save") *@
+                                    @await _localizationService.GetResourceAsync("Admin.Common.Save")
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</form>

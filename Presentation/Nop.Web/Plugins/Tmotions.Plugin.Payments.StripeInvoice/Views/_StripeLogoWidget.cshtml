@@ -1,0 +1,38 @@
+﻿<style>
+    .stripe-invoice-logo {
+        display: block !important;
+        width: 120px !important;
+        height: auto !important;
+        margin: 0 0 8px 24px !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        var radio = document.querySelector(
+            'input[value="Payments.StripeInvoice"]'
+        );
+
+        if (!radio)
+            return;
+
+        var container = radio.closest('li') || radio.parentElement;
+
+        if (!container)
+            return;
+
+        // Duplicate logo avoid karo
+        if (container.querySelector('.stripe-invoice-logo'))
+            return;
+
+        var logo = document.createElement('img');
+
+        logo.src = '/Plugins/Tmotions.Plugin.Payments.StripeInvoice/Content/StripeLogo.png';
+        logo.alt = 'Powered by Stripe';
+        logo.className = 'stripe-invoice-logo';
+
+        // Payment method ke bilkul top par logo
+        container.insertBefore(logo, container.firstChild);
+    });
+</script>
