@@ -91,6 +91,8 @@ Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Nop.Core.Data.Custom1", "No
 EndProject
 Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Nop.Services.Custom1", "Nop.Services.Custom1\Nop.Services.Custom1.shproj", "{F0D058AD-ED2B-4544-8DFF-88FD5A218CCD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tmotions.Plugin.Payments.StripeInvoice", "Plugins\Tmotions.Plugin.StripeInvoice\Tmotions.Plugin.Payments.StripeInvoice.csproj", "{11BAFA70-7F8C-43C6-B4F8-8E212C19D5F2}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{3D8D0FDA-2DEE-4FCD-84EA-F0D6D2FB03D1}"
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
