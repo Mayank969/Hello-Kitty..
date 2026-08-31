@@ -1,0 +1,11 @@
+{
+  "Group": "Misc",
+  "FriendlyName": "Limited Edition Offer",
+  "SystemName": "Misc.LimitedEditionOffer",
+  "Version": "1.0",
+  "SupportedVersions": [ "4.90" ],
+  "Author": "Mayank",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.LimitedEditionOfferPlugin.dll",
+  "Description": "Limited Edition Offer carousel plugin"
+}

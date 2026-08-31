@@ -1,0 +1,46 @@
+﻿@model PublicSlideModel
+
+@{
+    void slideImage()
+    {
+        <img class="slider-img" src="@Model.PictureUrl" alt="@Model.AltText" title="@Model.TitleText" @(Model.LazyLoading ? "loading=lazy" : string.Empty) />
+    }
+}
+
+@if (!string.IsNullOrEmpty(Model.PictureUrl))
+{
+
+    <div class="swiper-slide">
+        @if (!string.IsNullOrEmpty(Model.LinkUrl))
+        {
+            <a href="@Model.LinkUrl" aria-label="@Model.AltText">
+                @{ slideImage(); }
+            </a>
+        }
+        else
+        {
+            slideImage();
+        }
+
+        @if (Model.LazyLoading)
+        {
+            <div class="swiper-lazy-preloader"></div>
+        }
+    </div>
+}
+<style>
+    
+.swiper-slide {
+    width: 100% !important;
+    height: 500px !important;
+    overflow: hidden;
+}
+
+.swiper-slide .slider-img {
+    width: 100% !important;
+    height: 500px !important;
+    object-fit: cover !important;
+    display: block;
+}
+
+}</style>

@@ -1,0 +1,462 @@
+﻿@model Nop.Web.Custom1.Models.LimitedEditionOfferModel
+
+@using Nop.Core
+@using Nop.Core.Domain.Orders
+@using Nop.Web.Framework.Mvc.Routing
+@using Nop.Core.Domain.Catalog
+@using Nop.Services.Localization
+
+@inject ILocalizationService _localizationService
+@inject CatalogSettings catalogSettings
+@inject IWorkContext workContext
+
+@if (Model.Products.Any())
+{
+    <section class="limited-edition-offer">
+<div class="limited-edition-header">
+
+    <h2>
+        @await _localizationService.GetResourceAsync("Limited.Edition.Offer")
+    </h2>
+
+  
+</div>
+
+<div class="limited-edition-carousel-wrapper">
+
+    <div class="limited-edition-navigation">
+
+        <button type="button"
+                class="limited-edition-arrow limited-edition-prev"
+                onclick="loadLimitedEditionProductsPrevious()"
+                aria-label="Previous products">
+            &#10094;
+        </button>
+
+        <button type="button"
+                class="limited-edition-arrow limited-edition-next"
+                onclick="loadLimitedEditionProductsNext()"
+                aria-label="Next products">
+            &#10095;
+        </button>
+
+    </div>
+
+    <div class="limited-edition-carousel">
+        <div class="limited-edition-track">
+
+@foreach (var product in Model.Products)
+{
+    var shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart;
+    var quantity = 1;
+
+    var addToCartLink = Url.RouteUrl("AddProductToCart-Catalog",
+        new
+        {
+            productId = product.Id,
+            shoppingCartTypeId = shoppingCartTypeId,
+            quantity = quantity
+        });
+    var addToWishlistLink = Url.RouteUrl("AddProductToCart-Catalog",
+    new
+    {
+        productId = product.Id,
+        shoppingCartTypeId = (int)ShoppingCartType.Wishlist,
+        quantity = quantity
+    });
+
+    <div class="limited-edition-card">
+        <!-- Product clickable area -->
+
+            <a href="/@product.SeName" class="limited-edition-product-link">
+                <div class="limited-edition-image">
+                    <img src="@product.ImageUrl" alt="@product.Name" />
+                </div>
+            </a>
+
+            <div class="limited-edition-details">
+                <h3 class="limited-edition-product-name">
+                    <a href="/@product.SeName">@product.Name</a>
+                </h3>
+
+                <div class="limited-edition-prices">
+
+                    @if (product.OriginalPrice > product.DiscountedPrice)
+                    {
+                        <span class="limited-edition-old-price">
+                            ₹@product.OriginalPrice.ToString("N2")
+                        </span>
+                    }
+
+                    <span class="limited-edition-price">
+                        ₹@product.DiscountedPrice.ToString("N2")
+                    </span>
+
+                    @if (product.DiscountPercentage > 0)
+                    {
+                        <span class="limited-edition-discount">
+                            @product.DiscountPercentage% OFF
+                        </span>
+                    }
+
+                </div>
+
+                <div class="limited-edition-stock @product.StockStatusClass">
+                    @product.StockStatus
+                </div>
+
+            </div>
+        <div class="buttons">
+           @if (product.StockQuantity > 0)
+           {
+               <div class="limited-edition-buttons">
+                   <button type="button" class="button-2 product-box-add-to-cart-button"
+                   onclick="AjaxCart.addproducttocart_catalog('@addToCartLink'); return false;">
+                   @await _localizationService.GetResourceAsync("shoppingcart.addtocart")
+                   </button>
+                   
+                   <button type="button" class="button-2 add-to-wishlist-button"
+                   onclick="AjaxCart.addproducttocart_catalog('@addToWishlistLink'); return false;">
+                   <span class="wishlist-heart">♡</span>
+                   </button>                  
+               </div>
+          }
+            else
+            {
+                <button type="button" class="button-2" disabled>
+                    Out of stock
+                </button>
+            }
+        </div>
+
+    </div>
+}
+
+            </div>
+        </div>
+
+    </section>
+}
+
+<style>
+
+    /* Limited Edition Buttons */
+.limited-edition-buttons {
+    display: flex;
+    width: 100%;
+    height: 58px;
+    margin-top: 10px;
+}
+
+/* Add To Cart */
+.limited-edition-buttons .product-box-add-to-cart-button {
+    flex: 1;
+    height: 58px;
+    margin: 0;
+    padding: 0 15px;
+
+    background: #4aaee8;
+    color: #fff !important;
+
+    border: none;
+
+    font-size: 18px !important;
+    line-height: 58px;
+    text-align: center;
+}
+
+/* Wishlist */
+.limited-edition-buttons .add-to-wishlist-button {
+    flex: 0 0 60px;
+
+    width: 60px;
+    height: 58px;
+
+    margin: 0;
+    padding: 0;
+
+    background: #e9e9e9;
+    color: #777 !important;
+
+    border: none;
+    border-left: 1px solid #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Heart */
+.limited-edition-buttons .wishlist-heart {
+    display: block;
+
+    font-size: 28px;
+    line-height: 1;
+
+    color: #777;
+}
+    
+.limited-edition-stock {
+    display: block;
+
+    width: fit-content;
+
+    margin: 12px auto;
+
+    padding: 6px 12px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.limited-edition-carousel {
+    width: 100%;
+    overflow: hidden;
+}
+
+.limited-edition-track {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: max-content;
+}
+
+.limited-edition-card {
+    flex: 0 0 250px;
+    width: 250px;
+}
+
+/* Product clickable area */
+.limited-edition-product-link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+    color: #0000ee;
+}
+
+.limited-edition-product-link:hover {
+    text-decoration: underline;
+}
+
+.limited-edition-image img {
+    width: 100%;
+    display: block;
+}
+
+.limited-edition-product-name {
+    cursor: pointer;
+    color: #007bff;
+}
+
+.limited-edition-product-name:hover {
+    color:  #0056b3;
+}
+
+
+.limited-edition-old-price {
+    text-decoration: line-through;
+}
+
+.limited-edition-header h2 {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding-bottom: 12px;
+}
+
+.limited-edition-header h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background-color: #007bff;
+}
+
+.limited-edition-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.limited-edition-header h2 {
+    margin: 0;
+}
+
+.limited-edition-carousel-wrapper {
+    position: relative;
+    width: calc(100% - 100px);
+    margin: 0 auto;
+}
+
+.limited-edition-carousel {
+    width: 100%;
+    overflow: hidden;
+}
+
+.limited-edition-navigation {
+    position: absolute;
+    top: 50%;
+    left: -50px;
+    right: -50px;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.limited-edition-arrow {
+    pointer-events: auto;
+    cursor: pointer;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 5px 8px;
+}
+
+.limited-edition-buttons {
+    display: flex;
+    width: 100%;
+}
+
+.in-stock {
+    color: green;
+}
+
+.low-stock {
+    color: #e6a700;
+}
+
+.limited-stock {
+    color: orange;
+}
+
+.out-of-stock {
+    color: red;
+}
+
+</style>
+<script asp-location="Footer">
+     let currentPage = 1;
+     let hasMoreProducts = true;
+
+     async function loadLimitedEditionProductsNext() {
+
+         if (!hasMoreProducts) {
+             console.log("No more products available");
+             return;
+         }
+         
+         currentPage++;
+         const response = await fetch(`/LimitedEditionOffer/GetProducts?pageIndex=${currentPage}`);
+         if (!response.ok) {
+             console.log("Request failed");
+             return;
+         }
+         const data = await response.json();
+         console.log("API RESPONSE:", data);
+         const products = data.products ?? data.Products ?? [];
+         console.log("Products:", products);
+       
+         const track = document.querySelector(".limited-edition-track");
+         
+         if (!track) {
+             console.error("limited-edition-track nahi mila");
+             return;
+         }
+         products.forEach(product => {
+             const card = `<div class="limited-edition-card">
+                 <div class="limited-edition-image">
+                     <a href="/${product.SeName}">
+                         <img src="${product.ImageUrl}" alt="${product.Name}" />
+                     </a>
+                 </div>
+
+            <div class="limited-edition-details">
+                <h3 class="limited-edition-product-name">
+                    <a href="/${product.SeName}"> ${product.Name} </a>
+                </h3>
+
+                <div class="limited-edition-prices">
+                    ${product.OriginalPrice > product.DiscountedPrice
+                        ? `<span class="limited-edition-old-price">
+                            ₹${Number(product.OriginalPrice).toFixed(2)}
+                           </span>` : ''
+                    }
+                    <span class="limited-edition-price">₹${Number(product.DiscountedPrice).toFixed(2)}</span>
+
+                    ${product.DiscountPercentage > 0
+                        ? `<span class="limited-edition-discount">
+                            ${product.DiscountPercentage}% OFF </span>` : ''
+                    }
+                </div>
+                <div class="limited-edition-stock ${product.StockStatusClass}">
+                    ${product.StockStatus}
+                </div>
+            </div>
+
+            <div class="limited-edition-buttons">
+                ${product.StockQuantity > 0
+                    ? `<button type="button" class="button-2 product-box-add-to-cart-button"
+                                onclick="AjaxCart.addproducttocart_catalog('/addproducttocart/catalog/${product.Id}/1/1'); return false;">
+                                @await _localizationService.GetResourceAsync("shoppingcart.addtocart")
+                        </button>
+                        <button type="button" class="button-2 add-to-wishlist-button"
+                                onclick="AjaxCart.addproducttocart_catalog('/addproducttocart/catalog/${product.Id}/2/1'); return false;">
+                                <span class="wishlist-heart">♡</span>
+                        </button>` : `<button type="button" class="button-2 limited-edition-add-to-cart" disabled>
+                            Out of stock
+                        </button>`
+                }
+            </div>
+        </div>`;
+    track.insertAdjacentHTML("beforeend", card);
+});
+
+
+         console.log("Current page:", currentPage);
+         console.log("Products:", data);
+     }
+
+    
+     async function loadLimitedEditionProductsPrevious() {
+        if(currentPage <= 1){
+             return ;
+        }
+        currentPage --;
+        console.log(currentPage)
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const carousel = document.querySelector(".limited-edition-carousel");
+        const track = document.querySelector(".limited-edition-track");
+
+        const prevButton = document.querySelector(".limited-edition-prev");
+        const nextButton = document.querySelector(".limited-edition-next");
+
+        if (!carousel || !track || !prevButton || !nextButton)
+            return;
+
+        const scrollAmount = 270;
+
+        nextButton.addEventListener("click", function () {
+            carousel.scrollBy({
+                left: scrollAmount,
+                behavior: "smooth"
+            });
+        });
+
+        prevButton.addEventListener("click", function () {
+            carousel.scrollBy({
+                left: -scrollAmount,
+                behavior: "smooth"
+            });
+        });
+
+    });
+</script>

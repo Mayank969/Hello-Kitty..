@@ -102,6 +102,22 @@
     {
       "SystemName": "ExternalAuth.Facebook",
       "Version": "4.90.3"
+    },
+    {
+      "SystemName": "Misc.LimitedEditionOffer",
+      "Version": "1.0"
+    },
+    {
+      "SystemName": "Misc.Nop.Plugin.LimitedEditionOffer",
+      "Version": "4.90.1"
+    },
+    {
+      "SystemName": "Misc.CustomRelatedProducts",
+      "Version": "1.0"
+    },
+    {
+      "SystemName": "Payments.StripeInvoice",
+      "Version": "1.0"
     }
   ],
   "PluginNamesToUninstall": [],
